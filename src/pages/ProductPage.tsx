@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { clampQuantity, findProduct, MAX_QUANTITY, useCart } from '../cart'
 import { Photo } from '../components/Photo'
-import { CATEGORIES, priceLabel, type Product } from '../products'
+import { CATEGORIES, formatEuro, SIZES, type Product } from '../products'
 import { usePageTitle } from '../usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
 
@@ -19,7 +19,6 @@ function ProductDetails({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState('1')
   const [added, setAdded] = useState(false)
   const category = CATEGORIES.find((c) => c.id === product.category)!
-  const asksNote = product.sized || product.madeToOrder
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -44,14 +43,26 @@ function ProductDetails({ product }: { product: Product }) {
       <div className="product-info">
         <Link to={`/eshop?katigoria=${category.id}`}>{category.name}</Link>
         <h1>{product.name}</h1>
-        <p className="price">{priceLabel(product)}</p>
+        <p className="price">{formatEuro(product.price)}</p>
         <p>{product.description}</p>
         <form onSubmit={submit} onChange={() => setAdded(false)}>
-          {asksNote && (
+          {product.sized && (
+            <fieldset>
+              <legend>Μέγεθος</legend>
+              <div className="sizes">
+                {SIZES.map((size) => (
+                  <label key={size}>
+                    <input type="radio" name="size" value={size} required checked={note === size} onChange={() => setNote(size)} />
+                    <span>{size}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {product.question && (
             <label>
-              {product.sized ? 'Ηλικία ή μέγεθος παιδιού' : 'Τι θα θέλατε;'}
-              <input id="note" value={note} maxLength={200} required onChange={(e) => setNote(e.target.value)}
-                placeholder={product.sized ? 'π.χ. 12 μηνών' : 'π.χ. χρώμα, θέμα'} />
+              {product.question}
+              <input id="note" value={note} maxLength={200} required onChange={(e) => setNote(e.target.value)} />
             </label>
           )}
           <label>

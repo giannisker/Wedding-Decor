@@ -1,19 +1,11 @@
 import { createContext, useContext } from 'react'
-import { PRODUCTS, priceLabel, type Product } from './products'
-import { SHOP } from './shop'
+import { PRODUCTS, SIZES, type Product } from './products'
 
 export interface CartLine {
   productId: string
-  /** Age or size, or the description of a made-to-order item. */
+  /** The chosen size, or the answer to the product's question. */
   note: string
   quantity: number
-}
-
-export interface Customer {
-  name: string
-  phone: string
-  date: string
-  message: string
 }
 
 export const MAX_QUANTITY = 999
@@ -37,7 +29,10 @@ export function loadCart(): CartLine[] {
     const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
     if (!Array.isArray(saved)) return []
     return saved
-      .filter((l) => l && typeof l.note === 'string' && findProduct(l.productId))
+      .filter((l) => {
+        const product = l && typeof l.note === 'string' && findProduct(l.productId)
+        return product && (!product.sized || SIZES.includes(l.note))
+      })
       .map((l) => ({ productId: l.productId, note: l.note, quantity: clampQuantity(Number(l.quantity)) }))
   } catch {
     return []
@@ -51,28 +46,6 @@ export function saveCart(lines: CartLine[]) {
     // Storage is blocked or full: the cart still works until the page closes.
   }
 }
-
-export function orderText(lines: CartLine[], customer: Customer): string {
-  const items = lines.map((line) => {
-    const product = findProduct(line.productId)!
-    const note = line.note ? ` (${line.note})` : ''
-    return `- ${line.quantity} x ${product.name} [${product.id}]${note}, ${priceLabel(product)}`
-  })
-  const [year, month, day] = customer.date.split('-')
-  return [
-    'Καλησπέρα, με ενδιαφέρουν τα παρακάτω:',
-    '',
-    ...items,
-    '',
-    `Όνομα: ${customer.name.trim()}`,
-    `Τηλέφωνο: ${customer.phone.trim()}`,
-    ...(customer.date ? [`Ημερομηνία εκδήλωσης: ${day}/${month}/${year}`] : []),
-    ...(customer.message.trim() ? ['', customer.message.trim()] : []),
-  ].join('\n')
-}
-
-export const mailto = (subject: string, text: string) =>
-  `mailto:${SHOP.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll('\n', '\r\n'))}`
 
 export interface CartApi {
   lines: CartLine[]

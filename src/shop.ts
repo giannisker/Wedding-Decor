@@ -11,3 +11,6 @@ export const SHOP = {
   mapEmbed: `https://maps.google.com/maps?q=${encodeURIComponent(address)}&z=16&hl=el&output=embed`,
   mapLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
 }
+
+export const mailto = (subject: string, text: string) =>
+  `mailto:${SHOP.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replaceAll('\n', '\r\n'))}`

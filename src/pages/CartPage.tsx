@@ -1,17 +1,17 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { findProduct, MAX_QUANTITY, mailto, orderText, useCart, type Customer } from '../cart'
+import { findProduct, MAX_QUANTITY, useCart } from '../cart'
+import { AddressField } from '../components/AddressField'
 import { Photo } from '../components/Photo'
-import { formatEuro, priceLabel } from '../products'
-import { SHOP } from '../shop'
+import { formatEuro } from '../products'
 import { usePageTitle } from '../usePageTitle'
+
+const EMPTY = { name: '', phone: '', street: '', city: '', postcode: '' }
 
 export function CartPage() {
   usePageTitle('Καλάθι')
   const { lines, setQuantity, remove, clear } = useCart()
-  const [customer, setCustomer] = useState<Customer>({ name: '', phone: '', date: '', message: '' })
-  const [prepared, setPrepared] = useState(false)
-  const [copyStatus, setCopyStatus] = useState('')
+  const [customer, setCustomer] = useState(EMPTY)
 
   if (!lines.length) {
     return (
@@ -24,25 +24,8 @@ export function CartPage() {
   }
 
   const items = lines.map((line) => ({ line, product: findProduct(line.productId)! }))
-  const allPriced = items.every(({ product }) => product.price !== undefined)
-  const total = items.reduce((sum, { line, product }) => sum + (product.price ?? 0) * line.quantity, 0)
-  const text = orderText(lines, customer)
-  const set = (field: keyof Customer) => (e: { target: { value: string } }) =>
-    setCustomer((now) => ({ ...now, [field]: e.target.value }))
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    setPrepared(true)
-    window.location.href = mailto('Παραγγελία από το e-shop', text)
-  }
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopyStatus('Αντιγράφηκε.')
-    } catch {
-      setCopyStatus('Δεν έγινε αντιγραφή. Επιλέξτε το κείμενο και αντιγράψτε το.')
-    }
-  }
+  const total = items.reduce((sum, { line, product }) => sum + product.price * line.quantity, 0)
+  const change = (part: Partial<typeof EMPTY>) => setCustomer((now) => ({ ...now, ...part }))
 
   return (
     <section className="band cart">
@@ -54,8 +37,8 @@ export function CartPage() {
               <Photo name={product.images[0]} alt="" sizes="96px" />
               <div>
                 <Link to={`/eshop/${product.id}`}>{product.name}</Link>
-                {line.note && <p>{line.note}</p>}
-                <p>{priceLabel(product)}</p>
+                {line.note && <p>{product.sized ? 'Μέγεθος' : product.question}: {line.note}</p>}
+                <p>{formatEuro(product.price * line.quantity)}</p>
               </div>
               <div className="line-controls">
                 <button type="button" aria-label={`Λιγότερα: ${product.name}`} disabled={line.quantity === 1} onClick={() => setQuantity(i, line.quantity - 1)}>−</button>
@@ -66,25 +49,28 @@ export function CartPage() {
             </li>
           ))}
         </ul>
-        {allPriced && <p className="price">Σύνολο: {formatEuro(total)}</p>}
+        <p className="price">Σύνολο: {formatEuro(total)}</p>
         <button type="button" className="text" onClick={clear}>Άδειασμα καλαθιού</button>
       </div>
 
-      <form className="order" onSubmit={submit}>
-        <h2>Στείλτε την παραγγελία</h2>
-        <p>Θα ανοίξει το email σας με έτοιμο μήνυμα προς το κατάστημα. Η παραγγελία φεύγει μόνο όταν πατήσετε αποστολή εκεί.</p>
-        <label>Όνομα<input id="name" autoComplete="name" required pattern=".*\S.*" value={customer.name} onChange={set('name')} /></label>
-        <label>Τηλέφωνο<input id="phone" type="tel" autoComplete="tel" required pattern="[+]?[0-9 ]{10,17}" title="Τουλάχιστον 10 ψηφία" value={customer.phone} onChange={set('phone')} /></label>
-        <label>Ημερομηνία εκδήλωσης (προαιρετικά)<input id="date" type="date" value={customer.date} onChange={set('date')} /></label>
-        <label>Σχόλια (προαιρετικά)<textarea id="message" rows={3} maxLength={600} value={customer.message} onChange={set('message')} /></label>
-        <button className="button" type="submit">Άνοιγμα email</button>
-        {prepared && (
-          <div className="fallback" role="status">
-            <p>Δεν άνοιξε το email; Αντιγράψτε το κείμενο και στείλτε το στο {SHOP.email}, ή καλέστε μας στο <a href={SHOP.phoneHref}>{SHOP.phone}</a>.</p>
-            <pre>{text}</pre>
-            <button type="button" className="text" onClick={copy}>Αντιγραφή κειμένου</button> {copyStatus}
-          </div>
-        )}
+      <form className="order" onSubmit={(e) => e.preventDefault()}>
+        <h2>Στοιχεία αποστολής</h2>
+        <p>Αποστολές μόνο εντός Ελλάδας.</p>
+        <label>Όνομα<input id="name" autoComplete="name" required pattern=".*\S.*" value={customer.name} onChange={(e) => change({ name: e.target.value })} /></label>
+        <label>Τηλέφωνο<input id="phone" type="tel" autoComplete="tel" required pattern="[+]?[0-9 ]{10,17}" title="Τουλάχιστον 10 ψηφία" value={customer.phone} onChange={(e) => change({ phone: e.target.value })} /></label>
+        <AddressField
+          value={customer.street}
+          onChange={(street) => change({ street })}
+          onSelect={({ street, city, postcode }) => change({ street, city, postcode })}
+        />
+        <div className="city">
+          <label>Πόλη<input id="city" autoComplete="address-level2" required pattern=".*\S.*" value={customer.city} onChange={(e) => change({ city: e.target.value })} /></label>
+          {/* Greek postcodes run from 100 00 to 859 99. */}
+          <label>Τ.Κ.<input id="postcode" inputMode="numeric" autoComplete="postal-code" required pattern="[1-8][0-9]{2} ?[0-9]{2}" title="Ελληνικός Τ.Κ., 5 ψηφία" value={customer.postcode} onChange={(e) => change({ postcode: e.target.value })} /></label>
+        </div>
+        <label>Χώρα<input id="country" value="Ελλάδα" readOnly /></label>
+        {/* Online payment is not connected yet, so this does nothing on purpose. */}
+        <button className="button" type="button">Προχωρήστε στην πληρωμή</button>
       </form>
     </section>
   )

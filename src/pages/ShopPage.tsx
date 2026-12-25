@@ -1,6 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Photo } from '../components/Photo'
-import { CATEGORIES, PRODUCTS, priceLabel } from '../products'
+import { CATEGORIES, formatEuro, PRODUCTS } from '../products'
 import { usePageTitle } from '../usePageTitle'
 
 export function ShopPage() {
@@ -24,7 +24,7 @@ export function ShopPage() {
             <Link to={`/eshop/${p.id}`}>
               <Photo name={p.images[0]} alt="" />
               <h2>{p.name}</h2>
-              <p>{p.madeToOrder ? 'Κατόπιν παραγγελίας' : priceLabel(p)}</p>
+              <p>{formatEuro(p.price)}</p>
             </Link>
           </li>
         ))}

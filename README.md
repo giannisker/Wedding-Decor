@@ -15,7 +15,7 @@ The website of **Wedding Decor**, a wedding and baptism decoration boutique in L
 
 The site is in Greek and works on phones and computers.
 
-**How ordering works:** add products to the cart, fill in your details, and your email app opens with the order already written. Nothing is sent until you press send, and no payment is taken on the site.
+**How ordering works:** customers add products to the cart and fill in a delivery address in Greece. Online payment is not connected yet, so the payment button does nothing for now.
 
 ## Updating the site
 
@@ -59,5 +59,7 @@ Then open http://localhost:5173/Wedding-Decor/.
 Every push to `main` publishes the site automatically through GitHub Actions. In the repository's Settings > Pages, Source must be set to **GitHub Actions**.
 
 If the repository is renamed or gets its own domain, update `base` in `vite.config.ts`.
+
+Address suggestions come from [Photon](https://photon.komoot.io), a free service based on OpenStreetMap that is meant for light use. If it is unavailable, customers can still type their address.
 
 Built with React, TypeScript and Vite.

@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import { mailto } from '../cart'
 import {
   AREAS, DIFFICULTIES, estimate, EVENTS, EXTRAS, FLOWERS, MAX_GUESTS, PLACES, PRICES_CONFIRMED,
   type EstimateInput,
 } from '../pricing'
 import { formatEuro } from '../products'
-import { SHOP } from '../shop'
+import { mailto, SHOP } from '../shop'
 import { usePageTitle } from '../usePageTitle'
 
 const areaCost = (price: number | null) =>
-  price === null ? 'κατόπιν συνεννόησης' : price === 0 ? 'χωρίς επιπλέον κόστος' : `+${euro(price)}`
+  price === null ? 'κατόπιν συνεννόησης' : price === 0 ? 'χωρίς επιπλέον κόστος' : `+${formatEuro(price)}`
 
 const START: EstimateInput = {
   event: 'gamos', place: 'aithousa', flowers: 'kanonika', guests: 100, area: 'viotia', extras: [], difficulties: [],
@@ -20,7 +19,6 @@ const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x
 /** Whole number from a text field, kept between min and max. */
 const toCount = (text: string, min: number, max: number) =>
   Math.min(max, Math.max(min, Math.trunc(Number(text)) || 0))
-const euro = (amount: number) => formatEuro(amount).replace(',00', '')
 
 export function EstimatePage() {
   usePageTitle('Εκτίμηση τιμής δεξίωσης')
@@ -31,7 +29,7 @@ export function EstimatePage() {
 
   const input = { ...choices, guests: toCount(guests, 1, MAX_GUESTS) }
   const result = estimate(input)
-  const range = `${euro(result.low)} έως ${euro(result.high)}`
+  const range = `${formatEuro(result.low)} έως ${formatEuro(result.high)}`
   const message = [
     'Καλησπέρα, θα ήθελα προσφορά για δεξίωση:',
     '',
@@ -121,9 +119,9 @@ export function EstimatePage() {
           <p className="range" role="status">{range}</p>
           <table>
             <tbody>
-              {result.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{euro(r.amount)}</td></tr>)}
+              {result.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{formatEuro(r.amount)}</td></tr>)}
             </tbody>
-            <tfoot><tr><th scope="row">Σύνολο</th><td>{euro(result.total)}</td></tr></tfoot>
+            <tfoot><tr><th scope="row">Σύνολο</th><td>{formatEuro(result.total)}</td></tr></tfoot>
           </table>
           <p>Είναι εκτίμηση, όχι προσφορά. Αφορά τον στολισμό, όχι το φαγητό ή την ενοικίαση του χώρου.{AREAS[input.area].price === null && ' Το κόστος μετακίνησης για την περιοχή σας δεν περιλαμβάνεται και συμφωνείται με το κατάστημα.'}</p>
           <div className="actions">
