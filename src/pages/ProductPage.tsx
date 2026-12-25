@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { clampQuantity, findProduct, MAX_QUANTITY, useCart } from '../cart'
 import { Photo } from '../components/Photo'
-import { Suitcase } from '../components/Suitcase'
 import { CATEGORIES, priceLabel, type Product } from '../products'
 import { usePageTitle } from '../usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
@@ -31,9 +30,7 @@ function ProductDetails({ product }: { product: Product }) {
   return (
     <section className="band product">
       <div className="product-photos">
-        {product.images.length ? (
-          <Photo key={shown} name={product.images[shown]} alt={`${product.name}, φωτογραφία ${shown + 1}`} sizes="(max-width: 800px) 100vw, 55vw" eager />
-        ) : <Suitcase />}
+        <Photo key={shown} name={product.images[shown]} alt={`${product.name}, φωτογραφία ${shown + 1}`} sizes="(max-width: 800px) 100vw, 55vw" eager />
         {product.images.length > 1 && (
           <div className="thumbs">
             {product.images.map((name, i) => (

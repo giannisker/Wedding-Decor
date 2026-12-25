@@ -13,7 +13,7 @@ body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 'Commissio
 h1, h2 { font: 400 clamp(32px, 4.4vw, 52px)/1.1 var(--title); margin: 0 0 .4em; text-wrap: balance; }
 p { margin: 0 0 1em; max-width: 62ch; }
 a { color: var(--ink); }
-img, svg.suitcase { display: block; width: 100%; height: 100%; object-fit: cover; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .skip { position: absolute; left: -999px; z-index: 9; }
@@ -22,8 +22,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .band, footer, .top { padding-inline: max(5vw, 16px, calc((100vw - 1240px) / 2)); }
 .band { padding-block: clamp(44px, 6vw, 88px); }
 .band + .band { border-top: 1px solid var(--line); }
-.intro { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 40px; align-items: end; margin-bottom: 28px; }
-.intro > * { margin: 0; }
 
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 24px; border: 2px solid var(--ink); border-radius: 99px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
 .button:hover { background: #444; border-color: #444; }
@@ -42,7 +40,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero > img { min-height: 100%; height: 0; object-position: 52% 60%; }
 .hero-text { align-self: center; padding: 40px clamp(24px, 4vw, 64px) 40px max(5vw, 16px, calc((100vw - 1240px) / 2)); }
 .hero h1 span { display: block; }
-.script { font: 400 clamp(56px, 6.4vw, 92px)/1.15 var(--script); }
+.script { font: 400 clamp(44px, 5.8vw, 84px)/1.15 var(--script); white-space: nowrap; }
 .kind { font: 400 clamp(24px, 2.4vw, 32px)/1.4 'Commissioner Variable', 'Segoe UI', sans-serif; }
 .events { font: 400 clamp(24px, 2.4vw, 32px)/1.4 var(--title); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -53,9 +51,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gallery .big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
 .gallery.full { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .gallery button > img { min-height: 100%; }
-.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; }
+.credit { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 8px 0 0; }
+.more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .albums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; margin: 0; padding: 0; list-style: none; }
-.albums a { display: block; text-decoration: none; }
+.albums li > a { display: block; text-decoration: none; }
 .albums a:hover h2 { text-decoration: underline; text-underline-offset: 6px; }
 .albums h2 { margin: 14px 0 0; font-size: 28px; }
 .albums p { margin: 0; color: var(--muted); }
@@ -78,7 +77,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tiles .all:hover { background: #444; }
 .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .tiles a { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
-.tiles img, .tiles svg { aspect-ratio: 3 / 2; height: auto; }
+.tiles img { aspect-ratio: 3 / 2; height: auto; }
 .tiles span { position: relative; flex: 1; padding: 12px 0 18px; background: #fff; font: 22px/1.2 var(--title); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
@@ -86,13 +85,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .filters [aria-current] { background: var(--ink); color: #fff; }
 .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; margin: 0; padding: 0; list-style: none; }
 .products a { display: block; color: inherit; text-decoration: none; }
-.products img, .products svg { aspect-ratio: 1; height: auto; }
+.products img { aspect-ratio: 1; height: auto; }
 .products a { overflow: hidden; }
 .products h2 { position: relative; margin: 0; padding-top: 14px; background: #fff; font-size: 23px; line-height: 1.25; }
 .products p { margin: 4px 0 0; color: var(--muted); }
 
 .product, .cart { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px clamp(28px, 5vw, 72px); align-items: start; }
-.product-photos > img, .product-photos > svg { aspect-ratio: 1; height: auto; }
+.product-photos > img { aspect-ratio: 1; height: auto; }
 .thumbs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .thumbs button { padding: 0; border: 3px solid transparent; background: none; aspect-ratio: 1; }
 .thumbs [aria-pressed='true'] { border-color: var(--ink); }
@@ -106,7 +105,7 @@ input, textarea, select { width: 100%; min-height: 48px; padding: 10px 14px; bor
 
 .lines { margin: 0 0 16px; padding: 0; list-style: none; border-top: 1px solid var(--line); }
 .lines li { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.lines img, .lines svg { height: 96px; }
+.lines img { height: 96px; }
 .lines p { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .line-controls { display: flex; align-items: center; gap: 10px; }
 .line-controls button:not(.text) { width: 44px; height: 44px; border: 1px solid #767676; border-radius: 50%; background: #fff; }
@@ -151,9 +150,10 @@ footer h2 { font-size: 34px; }
   .top { position: static; }
   .top nav { gap: 0 20px; }
   html { scroll-padding-top: 12px; }
-  .intro, .product, .cart, footer, .hero, .estimate, .albums { grid-template-columns: minmax(0, 1fr); }
+  .product, .cart, footer, .hero, .estimate, .albums { grid-template-columns: minmax(0, 1fr); }
   .hero > img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .hero-text { padding: 28px max(5vw, 16px); }
+  .script { font-size: clamp(46px, 14vw, 72px); white-space: normal; }
   .result { position: static; }
   .gallery, .gallery.full, .tiles, .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery .big { grid-row: auto; aspect-ratio: 3 / 4; }
@@ -164,7 +164,7 @@ footer h2 { font-size: 34px; }
 }
 @media (max-width: 520px) {
   .lines li { grid-template-columns: 72px 1fr; }
-  .lines img, .lines svg { height: 72px; }
+  .lines img { height: 72px; }
   .line-controls { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -1,29 +1,63 @@
 # Wedding Decor
 
-Website and e-shop for Wedding Decor, a wedding and baptism decoration store in Livadeia. React, TypeScript and Vite; the site is in Greek and has no backend.
+The website of **Wedding Decor**, a wedding and baptism decoration boutique in Livadeia, Greece.
+
+### [Visit the site](https://giannisker.github.io/Wedding-Decor/)
+
+![A church entrance decorated with a flower arch, white roses and gold lanterns](public/images/wedding-01-6.webp)
+
+## What you can do on the site
+
+- **Browse past events** in the wedding and baptism photo albums.
+- **Shop** for children's formal wear, baptism sets, bouquets, candles, small suitcases and biscuits.
+- **Estimate the cost of a reception** from the place, number of guests, flowers and extras.
+- **Find the store** on the map, or contact it by phone, email, Instagram or Facebook.
+
+The site is in Greek and works on phones and computers.
+
+**How ordering works:** add products to the cart, fill in your details, and your email app opens with the order already written. Nothing is sent until you press send, and no payment is taken on the site.
+
+## Updating the site
+
+| To change | Edit |
+|---|---|
+| Product titles, the order of their photos, and photographer credits | `assets/titles-and-credits.txt` |
+| Prices, descriptions and categories | `src/products.ts` |
+| Photo albums | `src/albums.ts` |
+| Amounts used by the cost estimate | `src/pricing.ts` |
+| Address, phone, email and social links | `src/shop.ts` |
+
+The amounts in `src/pricing.ts` are placeholders. Once the store confirms them, set `PRICES_CONFIRMED` to `true` to remove the notice on the page.
+
+**To add a product:**
+
+1. Put its photos in a folder inside `assets/Products`.
+2. Add a line with the photo names and title to the `[Products]` part of `assets/titles-and-credits.txt`.
+3. Add the product to `src/products.ts`.
+4. Run `npm run images` to prepare the photos for the web.
+
+**To add an album:**
+
+1. Put its photos in a new folder inside `assets/Albums`, such as `Wedding 02`.
+2. Add the photographer to the `[Photographers]` part of `assets/titles-and-credits.txt`.
+3. Run `npm run images`. The photos are numbered in file name order: `wedding-02-1`, `wedding-02-2` and so on.
+4. Add the album to `src/albums.ts`.
+
+## Running it on your computer
+
+You need [Node.js](https://nodejs.org) 24 or newer.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/Wedding-Decor/
-npm run build    # type-check and bundle into dist/
-npm run lint
+npm run dev
 ```
 
-## Editing the content
+Then open http://localhost:5173/Wedding-Decor/.
 
-- **Products, categories, prices:** `src/products.ts`. Set `price` (in euro) on a product to show it; without one the site says "Τιμή κατόπιν επικοινωνίας".
-- **Albums (Στολισμοί, Βαπτίσεις, Γενέθλια):** `src/albums.ts`.
-- **Reception estimate:** every amount is in `src/pricing.ts`. They are placeholders until the store supplies its rates; then set `PRICES_CONFIRMED` to `true` to remove the notice on the page.
-- **Address, phone, email, social links:** `src/shop.ts`.
-- **Product titles and photo order:** `assets/product-titles.txt`, one product per line.
-- **Photos:** put the originals in `assets/` (`Album 1`, `Album 2`, `Products`, `Flowers`), add new product photos to `product-titles.txt`, then run `npm run images` to create the web versions in `public/images`. A new product also needs an entry in `src/products.ts`.
+## Publishing
 
-## How orders work
+Every push to `main` publishes the site automatically through GitHub Actions. In the repository's Settings > Pages, Source must be set to **GitHub Actions**.
 
-The cart is kept in the visitor's browser. Sending an order opens the visitor's email app with a prepared message to the store; there is no online payment and the site stores no orders.
+If the repository is renamed or gets its own domain, update `base` in `vite.config.ts`.
 
-## Deployment
-
-Every push to `main` runs `.github/workflows/deploy.yml`, which publishes the site to https://giannisker.github.io/Wedding-Decor/. In the repository's Settings > Pages, Source must be "GitHub Actions".
-
-`base` in `vite.config.ts` must match the repository name. Set it to `/` for a custom domain.
+Built with React, TypeScript and Vite.

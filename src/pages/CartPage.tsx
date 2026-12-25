@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { findProduct, MAX_QUANTITY, mailto, orderText, useCart, type Customer } from '../cart'
 import { Photo } from '../components/Photo'
-import { Suitcase } from '../components/Suitcase'
 import { formatEuro, priceLabel } from '../products'
 import { SHOP } from '../shop'
 import { usePageTitle } from '../usePageTitle'
@@ -52,7 +51,7 @@ export function CartPage() {
         <ul className="lines">
           {items.map(({ line, product }, i) => (
             <li key={`${line.productId}|${line.note}`}>
-              {product.images[0] ? <Photo name={product.images[0]} alt="" sizes="96px" /> : <Suitcase />}
+              <Photo name={product.images[0]} alt="" sizes="96px" />
               <div>
                 <Link to={`/eshop/${product.id}`}>{product.name}</Link>
                 {line.note && <p>{line.note}</p>}

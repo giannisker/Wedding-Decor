@@ -46,10 +46,7 @@ export function EstimatePage() {
 
   return (
     <section className="band">
-      <div className="intro">
-        <h1>Εκτίμηση τιμής δεξίωσης</h1>
-        <p>Συμπληρώστε τα βασικά για την εκδήλωσή σας και δείτε περίπου πόσο θα κοστίσει ο στολισμός.</p>
-      </div>
+      <h1>Εκτίμηση τιμής δεξίωσης</h1>
       <div className="estimate">
         <form onSubmit={(e) => e.preventDefault()}>
           <fieldset>

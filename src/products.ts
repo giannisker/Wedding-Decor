@@ -1,13 +1,13 @@
-import titles from '../assets/product-titles.txt?raw'
-import { parseTitles, webName } from './photoNames'
+import siteText from '../assets/titles-and-credits.txt?raw'
+import { parseSiteText, webName } from './siteText'
 
 export type CategoryId = 'foremata' | 'koustoumia' | 'set' | 'louloudia' | 'lampades' | 'valitsakia' | 'biskota'
 
 export interface Category {
   id: CategoryId
   name: string
-  /** Name of a photo in public/images; without one a drawing is shown. */
-  image?: string
+  /** Name of a photo in public/images. */
+  image: string
 }
 
 export interface Product {
@@ -29,14 +29,14 @@ export const CATEGORIES: Category[] = [
   { id: 'koustoumia', name: 'Κουστούμια', image: '9504-1' },
   { id: 'set', name: 'Σετ βάπτισης', image: 'set-9501-1' },
   { id: 'louloudia', name: 'Λουλούδια', image: 'mikta-triantafylla' },
-  { id: 'lampades', name: 'Λαμπάδες και κεριά', image: 'gamos-7' },
-  { id: 'valitsakia', name: 'Βαλιτσάκια' },
-  { id: 'biskota', name: 'Μπισκότα', image: 'vaptisi-2' },
+  { id: 'lampades', name: 'Λαμπάδες και κεριά', image: 'wedding-01-7' },
+  { id: 'valitsakia', name: 'Βαλιτσάκια', image: 'valitsa-cwf-800x900' },
+  { id: 'biskota', name: 'Μπισκότα', image: 'baptism-01-2' },
 ]
 
-const TITLES = parseTitles(titles)
+const TITLES = parseSiteText(siteText).products
 
-/** Title and photos of the product whose line in assets/product-titles.txt has this file. */
+/** Title and photos of the product whose line in assets/titles-and-credits.txt has this file. */
 function photosOf(file: string): { name: string; images: string[] } {
   const line = TITLES.find((t) => t.files.includes(file))
   return { name: line?.title || file, images: (line?.files ?? [file]).map(webName) }
@@ -132,23 +132,39 @@ export const PRODUCTS: Product[] = [
     category: 'lampades',
     name: 'Λαμπάδες και κεριά',
     description: 'Πείτε μας αν είναι για γάμο ή βάπτιση, ποια χρώματα θέλετε και πόσα κομμάτια χρειάζεστε. Η φωτογραφία είναι από στολισμό μας.',
-    images: ['gamos-7'],
+    images: ['wedding-01-7'],
     madeToOrder: true,
   },
   {
-    id: 'valitsakia',
+    id: 'valitsa-lefki',
     category: 'valitsakia',
-    name: 'Βαλιτσάκι βάπτισης',
-    description: 'Πείτε μας το χρώμα και το θέμα που έχετε στο μυαλό σας, για να σας προτείνουμε διαθέσιμα σχέδια.',
-    images: [],
-    madeToOrder: true,
+    ...photosOf('valitsa-trolei-vaptisis-lefki.jpg'),
+    description: 'Λευκή βαλίτσα με ρόδες και πτυσσόμενο χερούλι.',
+  },
+  {
+    id: 'valitsa-roz',
+    category: 'valitsakia',
+    ...photosOf('valitsa-trolei-vaptisis-roz.jpg'),
+    description: 'Ροζ βαλίτσα με ρόδες και πτυσσόμενο χερούλι.',
+  },
+  {
+    id: 'valitsa-monogramma',
+    category: 'valitsakia',
+    ...photosOf('boho_monogramma-800x900.jpg'),
+    description: 'Σκούρα μπλε βαλίτσα με χρυσό μονόγραμμα, μπεζ φιόγκο και αποξηραμένα στάχυα. Στη φωτογραφία συνδυάζεται με ασορτί λαμπάδα. Πείτε μας στα σχόλια της παραγγελίας ποιο γράμμα θέλετε.',
+  },
+  {
+    id: 'valitsa-arkoudaki',
+    category: 'valitsakia',
+    ...photosOf('valitsa_cwf-800x900.jpg'),
+    description: 'Μπεζ βαλίτσα με μεγάλο υφασμάτινο φιόγκο και σχέδιο με αρκουδάκι.',
   },
   {
     id: 'biskota',
     category: 'biskota',
     name: 'Μπισκότα',
     description: 'Πείτε μας τα χρώματα, το θέμα και την ποσότητα που θέλετε. Η φωτογραφία με τα γλυκά είναι από βάπτιση που στολίσαμε.',
-    images: ['vaptisi-2'],
+    images: ['baptism-01-2'],
     madeToOrder: true,
   },
 ]

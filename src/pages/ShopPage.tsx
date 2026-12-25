@@ -1,6 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import { Photo } from '../components/Photo'
-import { Suitcase } from '../components/Suitcase'
 import { CATEGORIES, PRODUCTS, priceLabel } from '../products'
 import { usePageTitle } from '../usePageTitle'
 
@@ -12,10 +11,7 @@ export function ShopPage() {
 
   return (
     <section className="band">
-      <div className="intro">
-        <h1>{active?.name ?? 'E-shop'}</h1>
-        <p>Βάλτε στο καλάθι ό,τι σας αρέσει και στείλτε μας την παραγγελία. Δεν γίνεται πληρωμή μέσα από το site.</p>
-      </div>
+      <h1>{active?.name ?? 'E-shop'}</h1>
       <nav className="filters" aria-label="Κατηγορίες">
         <Link to="/eshop" aria-current={active ? undefined : 'true'}>Όλα</Link>
         {CATEGORIES.map((c) => (
@@ -26,7 +22,7 @@ export function ShopPage() {
         {products.map((p) => (
           <li key={p.id}>
             <Link to={`/eshop/${p.id}`}>
-              {p.images[0] ? <Photo name={p.images[0]} alt="" /> : <Suitcase />}
+              <Photo name={p.images[0]} alt="" />
               <h2>{p.name}</h2>
               <p>{p.madeToOrder ? 'Κατόπιν παραγγελίας' : priceLabel(p)}</p>
             </Link>

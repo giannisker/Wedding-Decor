@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import type { AlbumCategory } from '../albums'
 import { Gallery } from '../components/Gallery'
 import { Photo } from '../components/Photo'
+import { PhotoCredit } from '../components/PhotoCredit'
 import { SHOP } from '../shop'
 import { usePageTitle } from '../usePageTitle'
 import { NotFoundPage } from './NotFoundPage'
@@ -10,10 +11,7 @@ export function AlbumCategoryPage({ category }: { category: AlbumCategory }) {
   usePageTitle(category.name)
   return (
     <section className="band tall">
-      <div className="intro">
-        <h1>{category.name}</h1>
-        <p>{category.intro}</p>
-      </div>
+      <h1>{category.name}</h1>
       {category.albums.length ? (
         <ul className="albums">
           {category.albums.map((album) => (
@@ -25,6 +23,7 @@ export function AlbumCategoryPage({ category }: { category: AlbumCategory }) {
                 <h2>{album.title}</h2>
                 <p>{album.photos.length} φωτογραφίες</p>
               </Link>
+              <PhotoCredit album={album} />
             </li>
           ))}
         </ul>
@@ -46,11 +45,9 @@ export function AlbumPage({ category }: { category: AlbumCategory }) {
   return (
     <section className="band">
       <Link to={category.path}>{category.name}</Link>
-      <div className="intro">
-        <h1>{album.title}</h1>
-        <p>{album.description}</p>
-      </div>
+      <h1>{album.title}</h1>
       <Gallery photos={album.photos} full />
+      <PhotoCredit album={album} />
     </section>
   )
 }

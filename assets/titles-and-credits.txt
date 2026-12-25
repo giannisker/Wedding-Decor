@@ -1,8 +1,9 @@
-# Product titles shown in the e-shop. Save this file as UTF-8.
-#
+# Text for the site that can be changed without touching the code. Save this file as UTF-8.
+# Lines that start with # are ignored.
+
+[Products]
 # One product per line:   photo file names, separated by commas = title
 # The first photo is the main one; the rest follow in the same order on the product page.
-# Lines that start with # are ignored.
 
 # --- Products: dresses ---
 8501-1.jpg, 8501-4.jpg, 8501-2.jpg, 8501-5.jpg, 8501-3.jpg, 8501-6.jpg, 8501-7.jpg = Λευκό φόρεμα με φιόγκο
@@ -24,3 +25,14 @@ Kokkina Triantafylla leykoi krinoi.png = Κόκκινα τριαντάφυλλα
 Krinoi.png = Λευκοί κρίνοι
 Toulipes.png = Τουλίπες
 Mikta louloudia.png = Μικτά λουλούδια
+
+# --- Suitcases ---
+valitsa-trolei-vaptisis-lefki.jpg = Λευκή βαλίτσα βάπτισης
+valitsa-trolei-vaptisis-roz.jpg = Ροζ βαλίτσα βάπτισης
+boho_monogramma-800x900.jpg = Μπλε βαλίτσα με μονόγραμμα
+valitsa_cwf-800x900.jpg = Μπεζ βαλίτσα με φιόγκο και αρκουδάκι
+
+[Photographers]
+# One album per line:   folder in assets/Albums = photographer's name | Instagram link
+Wedding 01 = Natasa Zisi | https://www.instagram.com/natasa_zisi
+Baptism 01 = Natasa Zisi | https://www.instagram.com/natasa_zisi

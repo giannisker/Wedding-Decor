@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom'
 import { BAPTISMS, DECORATIONS } from '../albums'
 import { Gallery } from '../components/Gallery'
 import { Photo } from '../components/Photo'
-import { Suitcase } from '../components/Suitcase'
+import { PhotoCredit } from '../components/PhotoCredit'
 import { CATEGORIES } from '../products'
 import { SHOP } from '../shop'
 import { usePageTitle } from '../usePageTitle'
 
-const WEDDING = DECORATIONS.albums[0].photos.slice(0, 3)
-const BAPTISM = BAPTISMS.albums[0].photos.slice(1, 5)
+const WEDDING = DECORATIONS.albums[0]
+const BAPTISM = BAPTISMS.albums[0]
 
 export function HomePage() {
   usePageTitle('Γάμος και βάπτιση στη Λιβαδειά')
@@ -27,36 +27,29 @@ export function HomePage() {
             <Link className="button ghost" to="/ektimisi">Εκτίμηση τιμής</Link>
           </div>
         </div>
-        <Photo name="gamos-6" alt="Στολισμένη εκκλησία το σούρουπο, με αψίδα από λευκά λουλούδια και φανάρια" sizes="1080px" eager />
+        <Photo name="wedding-01-6" alt="Στολισμένη εκκλησία το σούρουπο, με αψίδα από λευκά λουλούδια και φανάρια" sizes="1080px" eager />
       </section>
 
       <section className="band">
-        <div className="intro">
-          <h2>Γάμος</h2>
-          <p>Στολίζουμε την είσοδο της εκκλησίας, τον διάδρομο και το τραπέζι του μυστηρίου. Εδώ, ένας γάμος με λευκά τριαντάφυλλα, ευκάλυπτο και χρυσά φανάρια.</p>
-        </div>
-        <Gallery photos={WEDDING} />
+        <h2>Γάμος</h2>
+        <Gallery photos={WEDDING.photos.slice(0, 3)} />
+        <PhotoCredit album={WEDDING} />
         <Link className="more" to={DECORATIONS.path}>Όλοι οι στολισμοί</Link>
       </section>
 
       <section className="band">
-        <div className="intro">
-          <h2>Βάπτιση</h2>
-          <p>Ένα χρώμα δένει τα πάντα: την κολυμπήθρα, τα μπαλόνια, τα λουλούδια και το τραπέζι με τα γλυκά. Σε αυτή τη βάπτιση ήταν το μοβ.</p>
-        </div>
-        <Gallery photos={BAPTISM} />
+        <h2>Βάπτιση</h2>
+        <Gallery photos={BAPTISM.photos.slice(1, 5)} />
+        <PhotoCredit album={BAPTISM} />
         <Link className="more" to={BAPTISMS.path}>Όλες οι βαπτίσεις</Link>
       </section>
 
       <section className="band">
-        <div className="intro">
-          <h2>E-shop</h2>
-          <p>Ρούχα και είδη για τη βάπτιση, και ανθοδέσμες. Στείλτε μας την παραγγελία σας και θα μιλήσουμε για τιμή και διαθεσιμότητα.</p>
-        </div>
+        <h2>E-shop</h2>
         <div className="tiles">
           {CATEGORIES.map((c) => (
             <Link key={c.id} to={`/eshop?katigoria=${c.id}`}>
-              {c.image ? <Photo name={c.image} alt="" /> : <Suitcase />}
+              <Photo name={c.image} alt="" />
               <span>{c.name}</span>
             </Link>
           ))}
