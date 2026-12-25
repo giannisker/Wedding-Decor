@@ -22,6 +22,16 @@ export const PLACES = {
   vouno: { label: 'Βουνό ή δύσβατο σημείο', surcharge: 0.3 },
 }
 
+/** price: travel cost. null = agreed with the store, so it is not in the estimate. */
+export const AREAS = {
+  viotia: { label: 'Νομός Βοιωτίας', price: 0 },
+  attiki: { label: 'Νομός Αττικής', price: 250 },
+  evvoia: { label: 'Νομός Ευβοίας', price: 250 },
+  fokida: { label: 'Νομός Φωκίδας', price: 250 },
+  fthiotida: { label: 'Νομός Φθιώτιδας', price: 250 },
+  alli: { label: 'Άλλη περιοχή', price: null },
+}
+
 export const FLOWERS = {
   apla: { label: 'Απλά: λίγα λουλούδια, περισσότερη πρασινάδα', perTable: 20 },
   kanonika: { label: 'Κανονικά: μία σύνθεση σε κάθε τραπέζι', perTable: 35 },
@@ -44,10 +54,7 @@ export const DIFFICULTIES = {
 }
 
 export const GUESTS_PER_TABLE = 10
-export const FREE_KM = 20
-export const PRICE_PER_KM = 1
 export const MAX_GUESTS = 1000
-export const MAX_KM = 800
 /** The result is shown as a range this much below and above the sum. */
 const MARGIN = 0.15
 
@@ -56,7 +63,7 @@ export interface EstimateInput {
   place: keyof typeof PLACES
   flowers: keyof typeof FLOWERS
   guests: number
-  km: number
+  area: keyof typeof AREAS
   extras: (keyof typeof EXTRAS)[]
   difficulties: (keyof typeof DIFFICULTIES)[]
 }
@@ -83,7 +90,7 @@ export function estimate(input: EstimateInput): Estimate {
     ...decoration,
     { label: `Δυσκολία χώρου: ${place.label}`, amount: Math.round(decorationCost * place.surcharge) },
     ...input.difficulties.map((id) => ({ label: DIFFICULTIES[id].label, amount: DIFFICULTIES[id].price })),
-    { label: `Μετακίνηση ${input.km} χλμ.`, amount: Math.round(Math.max(0, input.km - FREE_KM) * PRICE_PER_KM) },
+    { label: `Μετακίνηση: ${AREAS[input.area].label}`, amount: AREAS[input.area].price ?? 0 },
   ].filter((r) => r.amount > 0)
   const total = rows.reduce((sum, r) => sum + r.amount, 0)
   return { rows, total, low: roundTo10(total * (1 - MARGIN)), high: roundTo10(total * (1 + MARGIN)) }

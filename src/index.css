@@ -121,7 +121,7 @@ input, textarea, select { width: 100%; min-height: 48px; padding: 10px 14px; bor
 fieldset { width: 100%; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }
 .choices { display: flex; flex-wrap: wrap; gap: 0 28px; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; align-items: end; }
+.pair { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; width: 100%; align-items: end; }
 .check { display: flex; align-items: center; gap: 12px; width: auto; min-height: 44px; font-weight: 400; }
 .check input { flex: none; width: 20px; min-height: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
 .result { position: sticky; top: 96px; padding: clamp(20px, 3vw, 36px); background: var(--soft); }
@@ -163,6 +163,7 @@ footer h2 { font-size: 34px; }
   .products h2 { font-size: 19px; }
 }
 @media (max-width: 520px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
   .lines li { grid-template-columns: 72px 1fr; }
   .lines img { height: 72px; }
   .line-controls { grid-column: 1 / -1; }

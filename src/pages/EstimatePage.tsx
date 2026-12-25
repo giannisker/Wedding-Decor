@@ -1,15 +1,18 @@
 import { useState } from 'react'
 import { mailto } from '../cart'
 import {
-  DIFFICULTIES, estimate, EVENTS, EXTRAS, FLOWERS, FREE_KM, MAX_GUESTS, MAX_KM, PLACES, PRICES_CONFIRMED,
+  AREAS, DIFFICULTIES, estimate, EVENTS, EXTRAS, FLOWERS, MAX_GUESTS, PLACES, PRICES_CONFIRMED,
   type EstimateInput,
 } from '../pricing'
 import { formatEuro } from '../products'
 import { SHOP } from '../shop'
 import { usePageTitle } from '../usePageTitle'
 
+const areaCost = (price: number | null) =>
+  price === null ? 'κατόπιν συνεννόησης' : price === 0 ? 'χωρίς επιπλέον κόστος' : `+${euro(price)}`
+
 const START: EstimateInput = {
-  event: 'gamos', place: 'aithousa', flowers: 'kanonika', guests: 100, km: 0, extras: [], difficulties: [],
+  event: 'gamos', place: 'aithousa', flowers: 'kanonika', guests: 100, area: 'viotia', extras: [], difficulties: [],
 }
 
 const keysOf = <T extends object>(options: T) => Object.keys(options) as (keyof T & string)[]
@@ -23,11 +26,10 @@ export function EstimatePage() {
   usePageTitle('Εκτίμηση τιμής δεξίωσης')
   const [choices, setChoices] = useState(START)
   const [guests, setGuests] = useState(String(START.guests))
-  const [km, setKm] = useState(String(START.km))
   const [placeName, setPlaceName] = useState('')
   const set = (change: Partial<EstimateInput>) => setChoices((now) => ({ ...now, ...change }))
 
-  const input = { ...choices, guests: toCount(guests, 1, MAX_GUESTS), km: toCount(km, 0, MAX_KM) }
+  const input = { ...choices, guests: toCount(guests, 1, MAX_GUESTS) }
   const result = estimate(input)
   const range = `${euro(result.low)} έως ${euro(result.high)}`
   const message = [
@@ -35,7 +37,7 @@ export function EstimatePage() {
     '',
     `Εκδήλωση: ${EVENTS[input.event].label}`,
     `Χώρος: ${PLACES[input.place].label}${placeName.trim() ? ` (${placeName.trim()})` : ''}`,
-    `Απόσταση από Λιβαδειά: ${input.km} χλμ.`,
+    `Περιοχή: ${AREAS[input.area].label}`,
     `Καλεσμένοι: ${input.guests}`,
     `Λουλούδια: ${FLOWERS[input.flowers].label}`,
     ...input.extras.map((id) => `- ${EXTRAS[id].label}`),
@@ -71,7 +73,7 @@ export function EstimatePage() {
             </select>
           </label>
           <label>
-            Όνομα ή περιοχή του χώρου (προαιρετικά)
+            Όνομα του χώρου (προαιρετικά)
             <input id="place-name" maxLength={120} value={placeName} onChange={(e) => setPlaceName(e.target.value)} />
           </label>
           <div className="pair">
@@ -81,9 +83,10 @@ export function EstimatePage() {
                 onChange={(e) => setGuests(e.target.value)} onBlur={() => setGuests(String(input.guests))} />
             </label>
             <label>
-              Χιλιόμετρα από Λιβαδειά
-              <input id="km" type="number" min={0} max={MAX_KM} value={km}
-                onChange={(e) => setKm(e.target.value)} onBlur={() => setKm(String(input.km))} />
+              Περιοχή
+              <select id="area" value={choices.area} onChange={(e) => set({ area: e.target.value as EstimateInput['area'] })}>
+                {keysOf(AREAS).map((id) => <option key={id} value={id}>{AREAS[id].label} ({areaCost(AREAS[id].price)})</option>)}
+              </select>
             </label>
           </div>
           <label>
@@ -122,7 +125,7 @@ export function EstimatePage() {
             </tbody>
             <tfoot><tr><th scope="row">Σύνολο</th><td>{euro(result.total)}</td></tr></tfoot>
           </table>
-          <p>Είναι εκτίμηση, όχι προσφορά. Αφορά τον στολισμό, όχι το φαγητό ή την ενοικίαση του χώρου. Μέχρι {FREE_KM} χλμ. η μετακίνηση δεν χρεώνεται.</p>
+          <p>Είναι εκτίμηση, όχι προσφορά. Αφορά τον στολισμό, όχι το φαγητό ή την ενοικίαση του χώρου.{AREAS[input.area].price === null && ' Το κόστος μετακίνησης για την περιοχή σας δεν περιλαμβάνεται και συμφωνείται με το κατάστημα.'}</p>
           <div className="actions">
             <a className="button" href={mailto('Προσφορά για δεξίωση', message)}>Ζητήστε προσφορά με email</a>
             <a className="button ghost" href={SHOP.phoneHref}>{SHOP.phone}</a>

@@ -36,3 +36,4 @@ valitsa_cwf-800x900.jpg = Μπεζ βαλίτσα με φιόγκο και αρ�
 # One album per line:   folder in assets/Albums = photographer's name | Instagram link
 Wedding 01 = Natasa Zisi | https://www.instagram.com/natasa_zisi
 Baptism 01 = Natasa Zisi | https://www.instagram.com/natasa_zisi
+# Birthday 01 = photographer's name | Instagram link   (remove the # and fill it in)

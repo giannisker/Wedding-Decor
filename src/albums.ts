@@ -74,8 +74,28 @@ export const BAPTISMS: AlbumCategory = {
 export const BIRTHDAYS: AlbumCategory = {
   path: '/genethlia',
   name: 'Γενέθλια',
-  // Add the first birthday album here, in the same form as the ones above.
-  albums: [],
+  albums: [
+    {
+      id: 'zougla',
+      folder: 'Birthday 01',
+      title: 'Πρώτα γενέθλια με θέμα τη ζούγκλα',
+      photos: [
+        { name: 'birthday-01-3', alt: 'Σκηνικό με τούρτα, μπαλόνια, λιοντάρι, καμηλοπάρδαλη και ζέβρα', size: 'big' },
+        { name: 'birthday-01-7', alt: 'Τραπέζι με μπαλόνια, τίγρη και κρεμαστά λουλούδια', size: 'big' },
+        { name: 'birthday-01-1', alt: 'Τριώροφη τούρτα με ζωάκια της ζούγκλας' },
+        { name: 'birthday-01-5', alt: 'Ζέβρα μπροστά σε πράσινα και μπεζ μπαλόνια' },
+        { name: 'birthday-01-11', alt: 'Τούρτα με καμηλοπάρδαλη και σύνθεση με μπαλόνια', size: 'big' },
+        { name: 'birthday-01-13', alt: 'Λούτρινο λιοντάρι ανάμεσα σε μπαλόνια και φύλλα', size: 'big' },
+        { name: 'birthday-01-2', alt: 'Μπισκότα και cupcakes με ζωάκια της ζούγκλας' },
+        { name: 'birthday-01-8', alt: 'Cake pops και μπισκότα με λιοντάρι και ελεφαντάκι' },
+        { name: 'birthday-01-4', alt: 'Λούτρινη καμηλοπάρδαλη μπροστά στην τούρτα' },
+        { name: 'birthday-01-6', alt: 'Η τούρτα με τη λέξη One από κοντά' },
+        { name: 'birthday-01-9', alt: 'Γλυκά σε ξυλάκι και ταρτάκια με ζωάκια' },
+        { name: 'birthday-01-10', alt: 'Ξύλινη βάση με γλυκά για τα πρώτα γενέθλια' },
+        { name: 'birthday-01-12', alt: 'Μπισκότα σε σχήμα λιονταριού και φύλλου' },
+      ],
+    },
+  ],
 }
 
 export const ALBUM_CATEGORIES = [DECORATIONS, BAPTISMS, BIRTHDAYS]
