@@ -4,7 +4,7 @@ Website and e-shop for Wedding Decor, a wedding and baptism decoration store in 
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:5173/Wedding-Decor/
 npm run build    # type-check and bundle into dist/
 npm run lint
 ```
@@ -15,7 +15,8 @@ npm run lint
 - **Albums (Στολισμοί, Βαπτίσεις, Γενέθλια):** `src/albums.ts`.
 - **Reception estimate:** every amount is in `src/pricing.ts`. They are placeholders until the store supplies its rates; then set `PRICES_CONFIRMED` to `true` to remove the notice on the page.
 - **Address, phone, email, social links:** `src/shop.ts`.
-- **Photos:** `npm run images -- "C:/path/to/Wedding Decor"` converts the originals (`Album 1`, `Album 2`, `Products`) to WebP in `public/images`.
+- **Product titles and photo order:** `assets/product-titles.txt`, one product per line.
+- **Photos:** put the originals in `assets/` (`Album 1`, `Album 2`, `Products`, `Flowers`), add new product photos to `product-titles.txt`, then run `npm run images` to create the web versions in `public/images`. A new product also needs an entry in `src/products.ts`.
 
 ## How orders work
 
@@ -23,4 +24,6 @@ The cart is kept in the visitor's browser. Sending an order opens the visitor's 
 
 ## Deployment
 
-Serve `dist/` as static files, with unknown paths falling back to `index.html` so that `/eshop` and `/kalathi` open directly.
+Every push to `main` runs `.github/workflows/deploy.yml`, which publishes the site to https://giannisker.github.io/Wedding-Decor/. In the repository's Settings > Pages, Source must be "GitHub Actions".
+
+`base` in `vite.config.ts` must match the repository name. Set it to `/` for a custom domain.

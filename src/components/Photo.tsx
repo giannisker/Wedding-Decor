@@ -1,3 +1,5 @@
+import { photoUrl } from '../photoUrl'
+
 interface PhotoProps {
   name: string
   alt: string
@@ -9,8 +11,8 @@ interface PhotoProps {
 export function Photo({ name, alt, sizes = '(max-width: 700px) 50vw, 33vw', eager }: PhotoProps) {
   return (
     <img
-      src={`/images/${name}.webp`}
-      srcSet={`/images/${name}-sm.webp 640w, /images/${name}.webp 1080w`}
+      src={photoUrl(name)}
+      srcSet={`${photoUrl(`${name}-sm`)} 640w, ${photoUrl(name)} 1080w`}
       sizes={sizes}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}

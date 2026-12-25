@@ -51,7 +51,7 @@ export function HomePage() {
       <section className="band">
         <div className="intro">
           <h2>E-shop</h2>
-          <p>Ρούχα και είδη για τη βάπτιση. Στείλτε μας την παραγγελία σας και θα μιλήσουμε για τιμή και διαθεσιμότητα.</p>
+          <p>Ρούχα και είδη για τη βάπτιση, και ανθοδέσμες. Στείλτε μας την παραγγελία σας και θα μιλήσουμε για τιμή και διαθεσιμότητα.</p>
         </div>
         <div className="tiles">
           {CATEGORIES.map((c) => (
@@ -60,6 +60,7 @@ export function HomePage() {
               <span>{c.name}</span>
             </Link>
           ))}
+          <Link className="all" to="/eshop">Όλα τα προϊόντα</Link>
         </div>
       </section>
     </>

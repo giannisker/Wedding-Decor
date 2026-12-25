@@ -1,5 +1,6 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import type { AlbumPhoto } from '../albums'
+import { photoUrl } from '../photoUrl'
 import { Photo } from './Photo'
 
 export function Gallery({ photos, full }: { photos: AlbumPhoto[]; full?: boolean }) {
@@ -36,7 +37,7 @@ export function Gallery({ photos, full }: { photos: AlbumPhoto[]; full?: boolean
         onKeyDown={onKeyDown}
         onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}
       >
-        <img src={`/images/${photos[index].name}.webp`} alt={photos[index].alt} loading="lazy" />
+        <img src={photoUrl(photos[index].name)} alt={photos[index].alt} loading="lazy" />
         <div className="lightbox-bar">
           <button type="button" onClick={() => step(-1)}>Προηγούμενη</button>
           <span>{index + 1} / {photos.length}</span>

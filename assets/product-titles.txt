@@ -1,0 +1,26 @@
+# Product titles shown in the e-shop. Save this file as UTF-8.
+#
+# One product per line:   photo file names, separated by commas = title
+# The first photo is the main one; the rest follow in the same order on the product page.
+# Lines that start with # are ignored.
+
+# --- Products: dresses ---
+8501-1.jpg, 8501-4.jpg, 8501-2.jpg, 8501-5.jpg, 8501-3.jpg, 8501-6.jpg, 8501-7.jpg = Λευκό φόρεμα με φιόγκο
+8503-1.jpg, 8503-5.jpg, 8503-3.jpg, 8503-4.jpg, 8503-2.jpg = Ροζ φόρεμα με πουά τούλι
+8504B-1.jpg, PJM_1025.jpg, 8504B-2.jpg, PJM_1022.jpg, PJM_1030.jpg, PJM_1024.jpg = Κόκκινο φόρεμα με φιόγκο
+
+# --- Products: suits ---
+9501-1.jpg, 9501-6.jpg, 9501-5.jpg, 9501-4.jpg, 9501-2.jpg = Γκρι καρό κουστούμι
+9503-1.jpg, 9503-4.jpg, 9503-2.jpg, 9503-3.jpg = Σκούρο μπλε κουστούμι
+9504-1.jpg, 9504-5.jpg, 9504-3.jpg, 9504-4.jpg, 9504-6.jpg = Σύνολο με γιλέκο και τιράντες
+
+# --- Products: baptism sets ---
+SET-9501-1.jpg, SET-9501-2.jpg = Σετ πετσέτες με καρό ύφασμα
+
+# --- Flowers ---
+roses.png = Κόκκινα τριαντάφυλλα
+Mikta Triantafylla.png = Μικτά τριαντάφυλλα
+Kokkina Triantafylla leykoi krinoi.png = Κόκκινα τριαντάφυλλα και λευκοί κρίνοι
+Krinoi.png = Λευκοί κρίνοι
+Toulipes.png = Τουλίπες
+Mikta louloudia.png = Μικτά λουλούδια
